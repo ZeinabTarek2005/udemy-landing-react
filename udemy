@@ -1,0 +1,133 @@
+import React from "react";
+
+const heroData = {
+  title: "Learning that gets you",
+  subtitle: "Skills for your present (and your future). Get started with us.",
+  searchPlaceholder: "Search for anything...",
+};
+
+const categories = [
+  { id: 1, name: "Development" },
+  { id: 2, name: "Business" },
+  { id: 3, name: "Finance & Accounting" },
+  { id: 4, name: "IT & Software" },
+  { id: 5, name: "Design" },
+  { id: 6, name: "Marketing" }
+];
+
+const featuredCourses = [
+  {
+    id: 1,
+    title: "JavaScript for Beginners",
+    instructor: "John Doe",
+    rating: 4.7,
+    price: "$14.99",
+    img: "https://via.placeholder.com/300x200"
+  },
+  {
+    id: 2,
+    title: "Master Python Programming",
+    instructor: "Anna Smith",
+    rating: 4.8,
+    price: "$19.99",
+    img: "https://via.placeholder.com/300x200"
+  },
+  {
+    id: 3,
+    title: "React Complete Guide",
+    instructor: "Mark Lee",
+    rating: 4.6,
+    price: "$17.99",
+    img: "https://via.placeholder.com/300x200"
+  },
+  {
+    id: 4,
+    title: "Data Structures & Algorithms",
+    instructor: "Sara Ali",
+    rating: 4.9,
+    price: "$24.99",
+    img: "https://via.placeholder.com/300x200"
+  }
+];
+
+const trustedCompanies = ["Nasdaq", "Volkswagen", "Box", "NetApp", "Eventbrite", "Paypal"];
+
+export default function UdemyLanding() {
+  return (
+    <div style={{ fontFamily: "Arial, sans-serif" }}>
+
+    
+      <section style={{ background: "#f3f3f3", padding: "40px" }}>
+        <h1 style={{ fontSize: "34px", fontWeight: "bold" }}>{heroData.title}</h1>
+        <p style={{ marginTop: "10px", fontSize: "18px" }}>{heroData.subtitle}</p>
+        <input
+          placeholder={heroData.searchPlaceholder}
+          style={{ width: "100%", marginTop: "15px", padding: "12px", fontSize: "16px" }}
+        />
+      </section>
+
+      <section style={{ padding: "40px" }}>
+        <h2 style={{ fontSize: "26px", fontWeight: "bold" }}>Top Categories</h2>
+
+        <div style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))",
+          gap: "20px",
+          marginTop: "20px"
+        }}>
+          {categories.map(cat => (
+            <div
+              key={cat.id}
+              style={{ background: "white", padding: "15px", borderRadius: "10px", boxShadow: "0 0 6px #ccc", textAlign: "center" }}
+            >
+              {cat.name}
+            </div>
+          ))}
+        </div>
+      </section>
+
+     
+      <section style={{ background: "#fafafa", padding: "40px" }}>
+        <h2 style={{ fontSize: "26px", fontWeight: "bold" }}>Featured Courses</h2>
+
+        <div style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+          gap: "20px",
+          marginTop: "20px"
+        }}>
+          {featuredCourses.map(course => (
+            <div key={course.id} style={{ background: "white", borderRadius: "10px", boxShadow: "0 0 6px #ccc" }}>
+              <img src={course.img} alt="course" style={{ width: "100%" }} />
+              <div style={{ padding: "15px" }}>
+                <h3>{course.title}</h3>
+                <p style={{ color: "gray" }}>{course.instructor}</p>
+                <p>⭐ {course.rating}</p>
+                <p style={{ fontWeight: "bold", marginTop: "5px" }}>{course.price}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+ 
+      <section style={{ padding: "40px", textAlign: "center" }}>
+        <h2 style={{ fontSize: "24px", fontWeight: "bold" }}>Trusted by companies</h2>
+
+        <div style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))",
+          gap: "20px",
+          marginTop: "20px"
+        }}>
+          {trustedCompanies.map((company, i) => (
+            <div key={i} style={{ background: "white", padding: "15px", borderRadius: "10px", boxShadow: "0 0 6px #ccc", fontWeight: "bold" }}>
+              {company}
+            </div>
+          ))}
+        </div>
+      </section>
+
+    </div>
+  );
+}
